@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* Palet diambil dari desain Figma SKINVENTORY */
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --color-navy: #002452;      /* sidebar, judul */
+    --color-navy-2: #163a70;    /* tombol utama, menu aktif */
+    --color-ink: #0b1c30;       /* teks utama */
+    --color-slate: #3e597d;     /* teks sekunder */
+    --color-mute: #7b8ba3;      /* teks tersier */
+    --color-canvas: #f8f9ff;    /* latar halaman */
+    --color-tint: #eff4ff;      /* permukaan lembut */
+    --color-tint-2: #e5eeff;
+    --color-tint-3: #dce9ff;
+    --color-line: #dfe5ef;
+    --color-ok: #065f46;
+    --color-ok-bg: #ecfdf5;
+    --color-warn: #92400e;
+    --color-warn-bg: #fef3c7;
+    --color-bad: #ba1a1a;
+    --color-bad-bg: #ffdad6;
+    --color-teal: #03425b;
+    --color-gold: #f2c14e;
+}
+
+@layer base {
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-feature-settings: 'cv11', 'ss01'; }
+    ::selection { background: var(--color-tint-3); }
+}
+
+@layer components {
+    .card { border-radius: 1rem; border: 1px solid color-mix(in srgb, var(--color-line) 70%, transparent); background: #fff; box-shadow: 0 1px 2px rgba(11, 28, 48, .04), 0 8px 24px -12px rgba(0, 36, 82, .08); }
+
+    .btn, .btn-primary, .btn-soft, .btn-ghost, .btn-danger { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-navy-2/40 disabled:cursor-not-allowed disabled:opacity-50; }
+    .btn-primary { @apply bg-navy-2 text-white shadow-sm hover:bg-navy; }
+    .btn-soft { @apply bg-tint-2 text-navy-2 hover:bg-tint-3; }
+    .btn-ghost { @apply border border-line bg-white text-ink hover:bg-tint; }
+    .btn-danger { @apply bg-bad-bg text-bad hover:bg-bad hover:text-white; }
+    .btn-sm { @apply px-3 py-1.5 text-xs; }
+
+    .input, .select, .textarea { @apply w-full rounded-lg border border-transparent bg-tint px-3.5 py-2.5 text-sm text-ink placeholder:text-mute focus:border-navy-2/40 focus:bg-white focus:outline-none focus:ring-2 focus:ring-navy-2/15; }
+    .select { @apply appearance-none bg-no-repeat pr-9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233e597d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-position: right .7rem center; background-size: 1.1rem; }
+    .label { @apply mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate; }
+
+    .th { @apply whitespace-nowrap px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-slate; }
+    .td { @apply px-4 py-3.5 align-middle text-sm text-ink; }
+    .eyebrow { @apply inline-flex items-center gap-1.5 rounded-md bg-tint-2 px-2 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-navy-2; }
+    .nav-link { @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium text-white/70 transition hover:bg-white/5 hover:text-white; }
+    .nav-link.active { @apply bg-navy-2 font-semibold text-white shadow-sm; }
+}
+
+/* Pill jaringan di header: idle (MetaMask belum dibaca) | ok (jaringan benar) | wrong (jaringan salah) */
+#net-pill[data-state='idle'] { background: var(--color-tint); color: var(--color-slate); border-color: var(--color-line); }
+#net-pill[data-state='ok'] { background: var(--color-ok-bg); color: var(--color-ok); border-color: color-mix(in srgb, var(--color-ok) 20%, transparent); }
+#net-pill[data-state='wrong'] { background: var(--color-warn-bg); color: var(--color-warn); border-color: color-mix(in srgb, var(--color-warn) 25%, transparent); }
+
+/* Paginasi bawaan Laravel diselaraskan dengan tema */
+nav[role="navigation"] svg { display: inline-block; width: 1.1rem; height: 1.1rem; }
+nav[role="navigation"] span[aria-current="page"] > span { background: var(--color-navy-2) !important; color: #fff !important; border-color: var(--color-navy-2) !important; }
+nav[role="navigation"] a, nav[role="navigation"] span[aria-disabled="true"] > span { border-color: var(--color-line) !important; }
+
+@media print {
+    aside, header[data-app-header], .no-print { display: none !important; }
+    main { padding: 0 !important; }
+    body { background: #fff !important; }
+}
